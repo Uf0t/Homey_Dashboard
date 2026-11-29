@@ -1,0 +1,10 @@
+[
+  {
+    "id": "btn_1",
+    "label": "Testa",
+    "sub": "Kör testflow i Homey",
+    "event": "dashboard_test",
+    "icon": "home",
+    "theme": "theme-amber"
+  }
+]

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homey Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/secrets.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/dynamic_bg.js" defer></script>
+    <script src="js/edit_buttons.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <!-- DYNAMISK HIMMEL-BAKGRUND -->
+    <div id="sky-canvas" aria-hidden="true">
+        <div id="stars-container"></div>
+        <div id="clouds-container"></div>
+        <div id="sun" class="celestial-body"></div>
+        <div id="moon" class="celestial-body"></div>
+    </div>
+
+    <!-- MJUK HORISONT-SILHUETT -->
+    <svg class="horizon-layer" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="rgba(15, 23, 42, 0.28)" d="M0,140 C320,80 620,190 980,120 C1200,80 1350,115 1440,130 L1440,220 L0,220 Z"></path>
+        <path fill="rgba(10, 15, 30, 0.45)" d="M0,175 C280,130 560,210 880,160 C1150,120 1320,165 1440,155 L1440,220 L0,220 Z"></path>
+    </svg>
+
+    <!-- HUVUDINNEHÅLL -->
+    <div class="container">
+
+        <!-- DIGITAL 24-TIMMARSKLOCKA -->
+        <header class="top-header">
+            <div class="glass-panel clock-card">
+                <div class="clock-row">
+                    <span id="clock-time">00:00</span>
+                    <span id="clock-seconds">00</span>
+                </div>
+                <div class="clock-meta">
+                    <span id="clock-date">Laddar datum...</span>
+                    <span class="dot">•</span>
+                    <span id="time-of-day-label">Dag</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KNAPPAR & REDIGERING -->
+        <main class="main-section">
+            <div class="section-header">
+                <h1 class="section-title">Flows</h1>
+
+                <div class="header-actions">
+                    <button type="button" id="import-json-btn" class="icon-btn hidden" title="Ladda upp säkerhetskopia (JSON)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Ladda upp</span>
+                    </button>
+
+                    <button type="button" id="export-json-btn" class="icon-btn hidden" title="Ladda ner säkerhetskopia (JSON)">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Säkerhetskopiera</span>
+                    </button>
+
+                    <button type="button" id="toggle-edit-btn" class="icon-btn" title="Redigera knappar">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            <path d="m15 5 4 4"></path>
+                        </svg>
+                    </button>
+
+                    <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" />
+                </div>
+            </div>
+
+            <!-- Påminnelse om osparad säkerhetskopia -->
+            <div id="backup-reminder" class="backup-reminder hidden" role="status">
+                <span>Du har gjort ändringar som inte har laddats ner som säkerhetskopia än.</span>
+                <div class="reminder-actions">
+                    <button type="button" id="reminder-download-btn" class="reminder-action">Ladda ner nu</button>
+                    <button type="button" id="reminder-ignore-btn" class="reminder-dismiss">Ignorera</button>
+                </div>
+            </div>
+
+            <!-- Knappar renderas automatiskt hit -->
+            <div class="grid" id="buttons-grid"></div>
+        </main>
+
+        <!-- STATUSRAD -->
+        <footer class="glass-panel status-bar">
+            <span class="status-dot"></span>
+            <p class="status" id="status">Redo</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>

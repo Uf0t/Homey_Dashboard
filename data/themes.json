@@ -1,0 +1,32 @@
+[
+  {
+    "id": "amber",
+    "className": "theme-amber",
+    "color": "#fbbf24",
+    "label": "Gul"
+  },
+  {
+    "id": "blue",
+    "className": "theme-blue",
+    "color": "#38bdf8",
+    "label": "Blå"
+  },
+  {
+    "id": "emerald",
+    "className": "theme-emerald",
+    "color": "#34d399",
+    "label": "Grön"
+  },
+  {
+    "id": "purple",
+    "className": "theme-purple",
+    "color": "#c084fc",
+    "label": "Lila"
+  },
+  {
+    "id": "rose",
+    "className": "theme-rose",
+    "color": "#fb7185",
+    "label": "Rosa"
+  }
+]
